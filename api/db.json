@@ -1,0 +1,104 @@
+{
+  "User": [
+    {
+      "id": 1,
+      "username": "yeleng",
+      "email": "yeleng@example.edu",
+      "role": "admin",
+      "createdAt": "2025-10-28T14:00:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "username": "avery",
+      "email": "avery@example.edu",
+      "role": "user",
+      "createdAt": "2025-10-28T14:05:00.000Z",
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "username": "sam",
+      "email": "sam@example.edu",
+      "role": "moderator",
+      "createdAt": "2025-10-28T14:10:00.000Z",
+      "isActive": true
+    }
+  ],
+
+  "topics": [
+    {
+      "id": 1,
+      "authorId": 1,
+      "title": "How can we improve campus food access?",
+      "content": "Looking for practical ideas and existing resources students can use right now.",
+      "createdAt": "2025-10-28T15:00:00.000Z",
+      "updatedAt": "2025-10-28T15:15:00.000Z",
+      "votes": { "up": 3, "down": 0 },
+      "flags": [1]
+    },
+    {
+      "id": 2,
+      "authorId": 2,
+      "title": "Best practices for respectful disagreement",
+      "content": "What ground rules help keep discussions constructive?",
+      "createdAt": "2025-10-28T15:30:00.000Z",
+      "updatedAt": "2025-10-28T15:30:00.000Z",
+      "votes": { "up": 5, "down": 1 },
+      "flags": []
+    }
+  ],
+
+  "comments": [
+    {
+      "id": 1,
+      "questionId": 1,
+      "parentId": 0,
+      "authorId": 2,
+      "content": "Start a weekly ‘resource thread’ that lists pantry hours.",
+      "createdAt": "2025-10-28T15:05:00.000Z",
+      "votes": { "up": 2, "down": 0 },
+      "flags": []
+    },
+    {
+      "id": 2,
+      "questionId": 1,
+      "parentId": 1,
+      "authorId": 3,
+      "content": "Love that. We can pin it and keep it updated.",
+      "createdAt": "2025-10-28T15:08:00.000Z",
+      "votes": { "up": 1, "down": 0 },
+      "flags": []
+    },
+    {
+      "id": 3,
+      "questionId": 2,
+      "parentId": 0,
+      "authorId": 1,
+      "content": "Use a ‘charitable interpretation’ rule and reminder prompts.",
+      "createdAt": "2025-10-28T15:40:00.000Z",
+      "votes": { "up": 2, "down": 1 },
+      "flags": []
+    }
+  ],
+
+  "votes": [
+    { "id": 1, "userId": 2, "targetType": "question", "targetId": 1, "value": "up" },
+    { "id": 2, "userId": 3, "targetType": "question", "targetId": 1, "value": "up" },
+    { "id": 3, "userId": 1, "targetType": "comment", "targetId": 1, "value": "up" },
+    { "id": 4, "userId": 2, "targetType": "question", "targetId": 2, "value": "up" },
+    { "id": 5, "userId": 3, "targetType": "question", "targetId": 2, "value": "down" }
+  ],
+
+  "flags": [
+    {
+      "id": 1,
+      "userId": 3,
+      "targetType": "question",
+      "targetId": 1,
+      "reason": "Needs clearer scope",
+      "createdAt": "2025-10-28T15:12:00.000Z",
+      "status": "pending"
+    }
+  ]
+}
