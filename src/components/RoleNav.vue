@@ -1,10 +1,10 @@
 <template>
-  <!-- Navigation button group -->
+  <!-- Group of navigation buttons -->
   <div class="stack">
-    <!-- Public: topics list -->
+    <!-- Link to see all topics -->
     <RouterLink to="/topics" class="btn">Topics</RouterLink>
 
-    <!-- Auth-only: user's own posts -->
+    <!-- Shows only when logged in -->
     <RouterLink
       v-if="role !== 'guest'"
       to="/myposts"
@@ -13,7 +13,7 @@
       My Posts
     </RouterLink>
 
-    <!-- Auth-only: create new post -->
+    <!-- Button to create a post -->
     <RouterLink
       v-if="role !== 'guest'"
       to="/new"
@@ -22,7 +22,7 @@
       New Post
     </RouterLink>
 
-    <!-- Moderator/Admin: flagged posts -->
+    <!-- For moderators and admins -->
     <RouterLink
       v-if="role === 'mod' || role === 'admin'"
       to="/mod/flagged"
@@ -31,7 +31,7 @@
       Flagged
     </RouterLink>
 
-    <!-- Admin-only: user management -->
+    <!-- Admin-only user list -->
     <RouterLink
       v-if="role === 'admin'"
       to="/admin/users"
@@ -40,7 +40,7 @@
       Users
     </RouterLink>
 
-    <!-- Admin-only: user activity log -->
+    <!-- Admin activity history -->
     <RouterLink
       v-if="role === 'admin'"
       to="/admin/userlog"
@@ -49,13 +49,13 @@
       User Activity Log
     </RouterLink>
 
-    <!-- All roles: log out -->
+    <!-- Log out button -->
     <RouterLink to="/" class="btn">Log out</RouterLink>
   </div>
 </template>
 
 <script setup>
-// Props: current user's role controls which links are shown
+// User role controls buttons
 defineProps({
   role: {
     type: String,

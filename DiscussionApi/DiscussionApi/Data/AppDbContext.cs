@@ -13,24 +13,18 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
     {
     }
 
-    // Topics
     public DbSet<Topic> Topics => Set<Topic>();
-
-    public DbSet<TopicVote> TopicVotes => Set<TopicVote>();
-
-    // Comments
     public DbSet<Comment> Comments => Set<Comment>();
 
+    public DbSet<TopicVote> TopicVotes => Set<TopicVote>();
     public DbSet<CommentVote> CommentVotes => Set<CommentVote>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Fixed date for seeded data
         var seedDate = new DateTime(2024, 11, 1, 0, 0, 0, DateTimeKind.Utc);
 
-        // Seed topics
         modelBuilder.Entity<Topic>().HasData(
             new Topic
             {
@@ -39,7 +33,7 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
                 Description = "Introduce yourself and say hi!",
                 CreatedAt = seedDate,
                 UpdatedAt = seedDate,
-                AuthorId = "user1"
+                IsFlagged = false
             },
             new Topic
             {
@@ -48,18 +42,16 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
                 Description = "Ask questions about the app here.",
                 CreatedAt = seedDate,
                 UpdatedAt = seedDate,
-                AuthorId = "user1"
+                IsFlagged = false
             }
         );
 
-        // Seed comments
         modelBuilder.Entity<Comment>().HasData(
             new Comment
             {
                 Id = 1,
                 TopicId = 1,
                 Content = "Hi everyone!",
-                AuthorId = "user1",
                 CreatedAt = seedDate,
             },
             new Comment
@@ -67,7 +59,6 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
                 Id = 2,
                 TopicId = 2,
                 Content = "You can view topics and add posts.",
-                AuthorId = "user1",
                 CreatedAt = seedDate,
             }
         );

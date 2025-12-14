@@ -1,6 +1,6 @@
 import axios from 'axios'
 
 export const http = axios.create({
-  baseURL: 'https://localhost:7267',
+  baseURL: 'http://localhost:5107',
   withCredentials: true,  
 })

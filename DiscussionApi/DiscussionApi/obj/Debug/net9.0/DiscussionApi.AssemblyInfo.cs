@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DiscussionApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe43b1fca34a05e965fa9ed1131888236f96321e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d44e22775cfddedae71598d8950eab9e54ef23c5")]
 [assembly: System.Reflection.AssemblyProductAttribute("DiscussionApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DiscussionApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

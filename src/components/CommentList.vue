@@ -1,14 +1,14 @@
 <template>
-  <!-- Comment list wrapper -->
+  <!-- List of comments -->
   <ul class="comment-list">
-    <!-- Single comment item -->
+    <!-- Show each comment -->
     <CommentItem
       v-for="comment in items"
       :key="comment.id"
       :comment="comment"
     />
 
-    <!-- Empty state when there are no comments -->
+    <!-- Message when empty -->
     <li v-if="items.length === 0" class="comment-item">
       <em>No comments yet.</em>
     </li>
@@ -16,10 +16,10 @@
 </template>
 
 <script setup>
-// Imports
+// Single comment display
 import CommentItem from './CommentItem.vue'
 
-// Props
+// Comments passed in
 defineProps({
   items: {
     type: Array,

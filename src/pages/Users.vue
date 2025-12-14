@@ -1,49 +1,62 @@
 <template>
+  <!-- Main page layout -->
   <main class="layout">
     <section class="panel">
       <!-- Page heading -->
       <h1>Users</h1>
 
-      <!-- Total users -->
+      <!-- Show total count -->
       <p class="section-subtitle">Total Users: {{ userCount }}</p>
 
-      <!-- List of users with action buttons -->
-      <ul class="topic-list">
-        <li v-for="u in users" :key="u" class="topic-row">
-          <span class="topic-title">User {{ u }}</span>
+      <!-- Show loading message -->
+      <p v-if="loading">Loading…</p>
+
+      <!-- Show error message -->
+      <p v-else-if="error" class="error">{{ error }}</p>
+
+      <!-- List of users -->
+      <ul v-else class="topic-list">
+        <li v-for="u in users" :key="u.id" class="topic-row">
+          <!-- Username and role text -->
+          <span class="topic-title">
+            {{ u.username }} ({{ rolesText(u) }})
+          </span>
+
+          <!-- Action buttons -->
           <div class="topic-actions">
-            <button class="ghost" @click="goUserLog">Edit</button>
-            <button class="ghost">Delete</button>
+            <!-- Open user log -->
+            <button class="ghost" type="button" @click="goUserLog(u)">
+              View Log
+            </button>
           </div>
+        </li>
+
+        <!-- Message when empty -->
+        <li v-if="users.length === 0" class="topic-row">
+          <span class="topic-title"><em>No users found.</em></span>
         </li>
       </ul>
     </section>
 
-    <!-- Navigation sidebar -->
+    <!-- Side navigation -->
     <aside class="sidebar">
       <div class="panel">
+        <!-- Sidebar heading -->
         <h2>{{ dashboardTitle }}</h2>
-        <div class="stack">
-          <!-- Common -->
-          <RouterLink :to="`/${role}/topics`" class="btn">Topics</RouterLink>
 
-          <!-- Authenticated (user, mod, admin) -->
+        <!-- Navigation buttons -->
+        <div class="stack">
+          <RouterLink :to="`/${role}/topics`" class="btn">Topics</RouterLink>
           <RouterLink v-if="role !== 'guest'" :to="`/${role}/myposts`" class="btn">My Posts</RouterLink>
           <RouterLink v-if="role !== 'guest'" :to="`/${role}/new`" class="btn">New Post</RouterLink>
-
-          <!-- Moderator-only -->
           <RouterLink v-if="role === 'mod'" to="/mod/flagged" class="btn">Flagged</RouterLink>
-
-          <!-- Admin-only -->
           <RouterLink v-if="role === 'admin'" to="/admin/flagged" class="btn">Flagged</RouterLink>
           <RouterLink v-if="role === 'admin'" to="/admin/users" class="btn">Users</RouterLink>
           <RouterLink v-if="role === 'admin'" to="/admin/userlog" class="btn">User Activity Log</RouterLink>
-
-          <!-- Log out -->
           <RouterLink to="/" class="btn">Log out</RouterLink>
         </div>
 
-        <!-- Total users -->
+        <!-- Show total count again -->
         <div class="meta">Total Users: {{ userCount }}</div>
       </div>
     </aside>
@@ -51,21 +64,30 @@
 </template>
 
 <script setup>
-// Imports
-import { computed } from 'vue'
-import { useRouter, useRoute, RouterLink } from 'vue-router'
+// Basic page tools
+import { computed, ref, onMounted } from 'vue'
 
-// Router + role
+// Page navigation tools
+import { useRoute, useRouter, RouterLink } from 'vue-router'
+
+// Used to call the API
+import { http } from '@/lib/http'
+
+// Used to change pages
 const router = useRouter()
+// Current page info
 const route = useRoute()
+
+// Allowed role names
 const allowedRoles = ['guest', 'user', 'mod', 'admin']
 
+// Figure out current role
 const role = computed(() => {
   const seg = (route?.params?.role ?? route?.path?.split?.('/')[1] ?? '').toLowerCase()
   return allowedRoles.includes(seg) ? seg : 'admin'
 })
 
-// Sidebar title based on role
+// Sidebar title text
 const dashboardTitle = computed(() =>
   role.value === 'admin'
     ? 'Admin Dashboard'
@@ -74,16 +96,52 @@ const dashboardTitle = computed(() =>
     : 'User Dashboard'
 )
 
-// Demo data
-const users = computed(() => Array.from({ length: 4 }, (_, i) => i + 1))
+// List of users
+const users = ref([])
+// Loading status
+const loading = ref(false)
+// Error message
+const error = ref(null)
+
+// Total users number
 const userCount = computed(() => users.value.length)
 
-// Go to user log page
-const goUserLog = async () => {
+// Turn roles into text
+function rolesText(u) {
+  const r = Array.isArray(u?.roles) ? u.roles : []
+  return r.length ? r.join(', ') : 'No role'
+}
+
+// Load user list
+async function loadUsers() {
+  loading.value = true
+  error.value = null
+
   try {
-    await router.push('/admin/userlog')
+    // Ask server for users
+    const { data } = await http.get('/admin/users', { withCredentials: true })
+    users.value = Array.isArray(data) ? data : []
   } catch {
-    alert('Navigation failed.')
+    // Show load error
+    error.value = 'Failed to load users.'
+    users.value = []
+  } finally {
+    // Stop loading message
+    loading.value = false
   }
 }
+
+// Go to user's activity
+function goUserLog(u) {
+  const id = u?.id
+  if (!id) return
+
+  router.push({
+    path: '/admin/userlog',
+    query: { userId: id },
+  })
+}
+
+// Load when page opens
+onMounted(loadUsers)
 </script>

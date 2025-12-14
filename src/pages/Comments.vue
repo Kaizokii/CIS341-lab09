@@ -1,21 +1,24 @@
 <template>
+  <!-- Main page layout -->
   <main class="layout">
     <section class="panel">
-      <!-- Page title -->
+      <!-- Page heading -->
       <h1>Topic Details</h1>
 
-      <!-- Loading / error for the single topic -->
+      <!-- Show loading message -->
       <p v-if="currentLoading">Loading…</p>
+
+      <!-- Show error message -->
       <p v-else-if="currentError" class="error">{{ currentError }}</p>
 
-      <!-- Topic details -->
+      <!-- Show topic content -->
       <section v-else-if="topic">
-        <!-- Section title -->
+        <!-- Topic title -->
         <div class="detail-header">
           <h2>{{ topic.title }}</h2>
         </div>
 
-        <!-- Basic details area -->
+        <!-- Topic description -->
         <div class="detail-body">
           <p v-if="topic.description">{{ topic.description }}</p>
           <p v-else class="muted">
@@ -23,13 +26,15 @@
           </p>
         </div>
 
-        <!-- Comments list -->
+        <!-- Comments area -->
         <section class="comments-section">
-          <!-- Section title -->
+          <!-- Comments heading -->
           <h3>Comments</h3>
 
-          <!-- Loading / error states for comments -->
+          <!-- Loading comments -->
           <p v-if="commentsLoading">Loading comments…</p>
+
+          <!-- Comments error -->
           <p v-else-if="commentsError" class="error">{{ commentsError }}</p>
 
           <!-- List of comments -->
@@ -41,21 +46,24 @@
             />
           </ul>
 
-          <!-- Empty state -->
+          <!-- No comments message -->
           <p v-else class="muted">
             <em>No comments yet.</em>
           </p>
         </section>
       </section>
 
-      <!-- Fallback if not found -->
+      <!-- Topic not found -->
       <p v-else>No topic found.</p>
     </section>
 
-    <!-- Navigation sidebar -->
+    <!-- Side navigation -->
     <aside class="sidebar">
       <div class="panel">
+        <!-- Dashboard title -->
         <h2>{{ dashboardTitle }}</h2>
+
+        <!-- Navigation buttons -->
         <div class="stack">
           <RouterLink :to="`/${role}/topics`"  class="btn">Topics</RouterLink>
           <RouterLink v-if="role !== 'guest'" :to="`/${role}/myposts`" class="btn">My Posts</RouterLink>
@@ -72,25 +80,29 @@
 </template>
 
 <script setup>
-// Imports
+// Page helpers
 import { computed, onMounted, watch } from 'vue'
+// Page routing tools
 import { useRoute, RouterLink } from 'vue-router'
+// App data store
 import { useDiscussionStore } from '@/stores/discussion'
+// Single comment display
 import Comment from '@/components/Comment.vue'
 
+// Page name
 defineOptions({ name: 'TopicDetailsPage' })
 
-// Get current route
+// Current page info
 const route = useRoute()
 
-// Role for sidebar links
+// Figure out user role
 const allowed = ['guest', 'user', 'mod', 'admin']
 const role = computed(() => {
   const seg = (route?.params?.role ?? route?.path?.split?.('/')[1] ?? '').toLowerCase()
   return allowed.includes(seg) ? seg : 'guest'
 })
 
-// Sidebar title based on role
+// Sidebar title text
 const dashboardTitle = computed(() =>
   role.value === 'admin'
     ? 'Admin Dashboard'
@@ -99,21 +111,23 @@ const dashboardTitle = computed(() =>
     : 'User Dashboard'
 )
 
-// Store instance and derived state
+// App data access
 const discussion = useDiscussionStore()
+
+// Topic ID from URL
 const topicId = computed(() => Number(route?.params?.topicId))
 
-// Topic state
+// Topic display data
 const topic          = computed(() => discussion.current)
 const currentLoading = computed(() => discussion.currentLoading)
 const currentError   = computed(() => discussion.currentError)
 
-// Comments state
+// Comment display data
 const comments        = computed(() => discussion.commentsFor(topicId.value))
 const commentsLoading = computed(() => discussion.isCommentsLoading(topicId.value))
 const commentsError   = computed(() => discussion.commentsErrFor(topicId.value))
 
-// Fetch topic + comments
+// Load topic and comments
 const load = async (id) => {
   if (!Number.isFinite(id)) return
   try {
@@ -122,11 +136,13 @@ const load = async (id) => {
       discussion.fetchCommentsFor(id),
     ])
   } catch {
-    /* handled in store state */
+    // Errors handled elsewhere
   }
 }
 
-// Fetch on mount / id change
+// Load when page opens
 onMounted(() => load(topicId.value))
+
+// Reload if topic changes
 watch(topicId, (id) => load(id))
 </script>

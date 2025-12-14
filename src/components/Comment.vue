@@ -1,17 +1,17 @@
 <template>
-  <!-- Single comment item -->
+  <!-- One comment item -->
   <li class="comment-item">
     <!-- Comment text -->
     <div>{{ comment.content }}</div>
 
-    <!-- Comment meta -->
+    <!-- Author and time -->
     <div class="comment-meta">
       <span>by user {{ comment.authorId }}</span>
       <span>•</span>
       <span>{{ when }}</span>
     </div>
 
-    <!-- Reply and votes -->
+    <!-- Voting and reply -->
     <div class="reply-row">
       <VoteGroup :up="up" :down="down" />
       <button class="ghost">Reply</button>
@@ -20,23 +20,32 @@
 </template>
 
 <script setup>
-// Imports
+// Used for calculated values
 import { computed } from 'vue'
+// Voting buttons
 import VoteGroup from '@/components/VoteGroup.vue'
 
-// Props
+// Comment data
 const props = defineProps({
   comment: { type: Object, required: true }
 })
 
-// Votes
-const up = computed(() =>Number(props.comment?.votes?.up ?? props.comment?.up ?? 0))
-const down = computed(() =>Number(props.comment?.votes?.down ?? props.comment?.down ?? 0))
+// Number of upvotes
+const up = computed(() =>
+  Number(props.comment?.votes?.up ?? props.comment?.up ?? 0)
+)
 
-// Date label
-const when = computed(() =>{
+// Number of downvotes
+const down = computed(() =>
+  Number(props.comment?.votes?.down ?? props.comment?.down ?? 0)
+)
+
+// Date and time shown
+const when = computed(() => {
   try {
-    return props.comment?.createdAt ? new Date(props.comment.createdAt).toLocaleString() : ''
+    return props.comment?.createdAt
+      ? new Date(props.comment.createdAt).toLocaleString()
+      : ''
   } catch {
     return ''
   }
