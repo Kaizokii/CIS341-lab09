@@ -3,16 +3,10 @@ import { http } from '@/lib/http'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-<<<<<<< HEAD
     user: null, // current user info
     loading: false, // shows loading state
     error: null, // stores error message
     initialized: false, // already checked login
-=======
-    user: null,
-    loading: false,
-    error: null,
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
   }),
 
   getters: {
@@ -79,11 +73,7 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-<<<<<<< HEAD
     // Log in with credentials
-=======
-    // Login with Username & Password
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
     async login(username, password) {
       this.loading = true
       this.error = null

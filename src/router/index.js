@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 // Router setup
-=======
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
@@ -49,11 +46,7 @@ const router = createRouter({
       },
     },
 
-<<<<<<< HEAD
     // Personal posts page
-=======
-    // Registered user
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
     {
       path: '/:role/myposts',
       name: 'myposts',
@@ -97,11 +90,7 @@ const router = createRouter({
       },
     },
 
-<<<<<<< HEAD
     // Admin users screen
-=======
-    // Admin-only routes
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
     {
       path: '/admin/users',
       name: 'users',
@@ -149,7 +138,6 @@ router.beforeEach(async (to, from, next) => {
   const requiresAuth = to.meta.requiresAuth === true
   const allowedRoles = to.meta.allowedRoles || []
 
-<<<<<<< HEAD
   // Read current user state
   const isLoggedIn = auth.isAuthenticated
   const userRole = auth.role // current role
@@ -188,9 +176,6 @@ router.beforeEach(async (to, from, next) => {
   }
 
   // Block private pages when logged out
-=======
-  // Needs auth but user not logged in -> login
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
   if (requiresAuth && !isLoggedIn) {
     return next({
       name: 'login',
@@ -198,11 +183,7 @@ router.beforeEach(async (to, from, next) => {
     })
   }
 
-<<<<<<< HEAD
   // Block wrong roles from private pages
-=======
-  // Needs auth + certain roles -> forbid if role not allowed
->>>>>>> b7a2893c17e9d885d2d7f11892aff2b00aecab88
   if (requiresAuth && allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
     return next({
       name: 'forbidden',
